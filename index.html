@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Wedding Films · Punta Cana</title>
+<meta name="description" content="Joyful memories, unapologetically yours — wedding films in Punta Cana, República Dominicana." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+/* ---------- Fonts ---------- */
+@font-face{font-family:'Editorial';src:url('assets/editorial-regular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+
+/* ---------- Tokens ---------- */
+:root{
+  --cream:#FFF6ED;
+  --cream-2:#FFFBF4;
+  --ink:#5A4B33;
+  --brown:#5A4B33;
+  --taupe:#9E9680;
+  --taupe-2:#B7AF9A;
+  --pill:#EFE7D6;
+  --lit:#FFFCF6;
+  --line:rgba(90,75,51,.18);
+  --shadow:0 18px 50px -20px rgba(74,62,38,.45);
+  --ease:cubic-bezier(.65,0,.12,1);
+  --mar:clamp(20px,5.5vw,88px);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{background:var(--cream);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{
+  background:var(--cream);
+  color:var(--brown);
+  font-family:'DM Sans',system-ui,sans-serif;
+  font-weight:400;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+em,i,b,strong{font-style:normal}
+
+/* Lenis */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* ---------- Mono utility ---------- */
+.mono{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.28em;font-weight:400}
+
+/* ---------- Reveal system (progressive enhancement) ---------- */
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity 1.05s var(--ease),transform 1.05s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal[data-d="1"]{transition-delay:.10s}
+.js .reveal[data-d="2"]{transition-delay:.22s}
+.js .reveal[data-d="3"]{transition-delay:.34s}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;
+  min-height:100svh;
+  padding:clamp(40px,7.5vh,86px) var(--mar) clamp(34px,6vh,66px);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  text-align:center;
+}
+.hero-top{display:flex;flex-direction:column;align-items:center;width:100%}
+.brand-wrap{width:100%;display:flex;justify-content:center}
+.brand{display:block;will-change:transform;transform-origin:center center}
+.brand img{width:clamp(280px,46vw,600px);height:auto}
+
+.tagline{
+  margin:clamp(30px,6vh,66px) 0 0;
+  font-family:'DM Mono',monospace;
+  text-transform:uppercase;
+  font-size:clamp(13px,1.55vw,21px);
+  letter-spacing:.3em;
+  line-height:2.45;
+  color:var(--taupe);
+}
+.tagline b{color:var(--brown);font-weight:500}
+
+/* ---------- Hero reel (marquee) ---------- */
+.reel{
+  align-self:stretch;overflow:hidden;
+  margin-left:calc(-1 * var(--mar));margin-right:calc(-1 * var(--mar));
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+}
+.reel-track{display:flex;width:max-content;animation:reel 55s linear infinite;will-change:transform}
+.reel:hover .reel-track{animation-play-state:paused}
+.reel-track img{
+  height:clamp(168px,30vh,360px);width:auto;flex:0 0 auto;
+  margin-right:clamp(10px,1.1vw,18px);
+  border-radius:3px;object-fit:cover;background:#E4D8C4;
+  box-shadow:0 16px 36px -24px rgba(74,62,38,.55);
+}
+@keyframes reel{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+
+/* ---------- Menu (pill) ---------- */
+.menu{
+  position:relative;
+  margin-top:clamp(30px,5.5vh,58px);
+  display:inline-flex;align-items:center;gap:clamp(8px,2vw,30px);
+  background:var(--pill);
+  border-radius:999px;
+  padding:8px clamp(14px,1.6vw,22px) 8px clamp(18px,2vw,28px);
+  box-shadow:inset 0 0 0 1px rgba(92,79,54,.05);
+}
+.menu .hl{
+  position:absolute;top:50%;left:0;height:2.35em;margin-top:-1.175em;width:0;
+  background:var(--lit);border-radius:999px;
+  box-shadow:0 8px 22px -8px rgba(92,79,54,.5);
+  opacity:0;pointer-events:none;
+  transition:transform .5s var(--ease),width .5s var(--ease),opacity .35s ease;
+  z-index:0;
+}
+.menu.lit .hl{opacity:1}
+.menu a.nav{
+  position:relative;z-index:1;
+  font-family:'DM Mono',monospace;text-transform:uppercase;
+  font-size:clamp(10px,1vw,13px);letter-spacing:.26em;
+  color:var(--taupe);
+  padding:.62em .95em;border-radius:999px;
+  transition:color .4s ease;
+  white-space:nowrap;
+}
+.menu a.nav.active{color:var(--brown)}
+.menu .monogram{
+  z-index:1;margin-left:clamp(8px,1vw,16px);margin-right:.15em;width:1.15em;height:1.5em;
+  background:url('assets/menu-icon.svg') no-repeat center;background-size:contain;
+  flex:0 0 auto;
+}
+
+/* scroll cue */
+.cue{
+  position:absolute;left:50%;bottom:clamp(18px,3.5vh,34px);transform:translateX(-50%);
+  font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.3em;
+  font-size:10px;color:var(--taupe-2);display:flex;flex-direction:column;align-items:center;gap:10px;
+  transition:opacity .6s ease;
+}
+.cue .ln{width:1px;height:42px;background:linear-gradient(var(--taupe-2),transparent);animation:cue 2.4s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(.2);transform-origin:top;opacity:0}30%{opacity:1}100%{transform:scaleY(1);transform-origin:top;opacity:0}}
+
+/* ============ FLOATING NAV ============ */
+.floatnav{
+  position:fixed;top:16px;left:50%;
+  transform:translateX(-50%) translateY(-26px);
+  z-index:60;opacity:0;pointer-events:none;
+  transition:opacity .55s var(--ease),transform .55s var(--ease);
+  background:rgba(231,225,210,.78);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  border-radius:999px;
+  padding:7px 16px 7px 20px;
+  display:inline-flex;align-items:center;gap:clamp(6px,1.4vw,22px);
+  box-shadow:0 14px 40px -18px rgba(74,62,38,.5),inset 0 0 0 1px rgba(255,255,255,.35);
+}
+.floatnav.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+
+/* ============ FILMS ============ */
+.films{padding:clamp(40px,9vh,120px) 0 clamp(30px,6vh,80px)}
+.couple{padding:0 var(--mar);margin:0 auto clamp(70px,13vh,170px);max-width:1280px}
+.couple:last-child{margin-bottom:clamp(40px,7vh,90px)}
+
+.names{
+  font-family:'Editorial',Georgia,serif;font-weight:400;
+  color:var(--brown);
+  font-size:clamp(3.3rem,11.5vw,9.3rem);
+  line-height:.92;letter-spacing:-.01em;
+  margin:0 0 -.13em;
+  position:relative;z-index:2;
+  white-space:nowrap;
+}
+.names .amp{padding:0 .06em}
+
+.frame{
+  position:relative;margin:0;overflow:hidden;border-radius:3px;
+  aspect-ratio:16/10.2;
+  box-shadow:var(--shadow);
+  background:#E4D8C4;
+}
+.js .frame{clip-path:inset(0 0 100% 0)}
+.js .frame.in{clip-path:inset(0 0 0 0);transition:clip-path 1.25s var(--ease)}
+.frame img{
+  position:absolute;inset:-7% 0;width:100%;height:114%;object-fit:cover;
+  transform:scale(1.06);transition:transform 1.6s var(--ease);will-change:transform;
+}
+.js .frame.in img{transform:scale(1)}
+
+/* photo overlays */
+.meta{position:absolute;inset:0;pointer-events:none;color:#fff;z-index:3}
+.meta::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(20,16,8,.28),transparent 26%,transparent 64%,rgba(20,16,8,.42));}
+.meta>*{position:absolute;z-index:1}
+.meta .idx{
+  top:clamp(16px,2.4vw,30px);right:clamp(18px,2.6vw,34px);
+  font-family:'DM Mono',monospace;font-size:clamp(15px,1.7vw,22px);letter-spacing:.12em;
+  text-shadow:0 2px 14px rgba(0,0,0,.3);
+}
+.meta .loc{
+  left:clamp(18px,2.6vw,34px);bottom:clamp(16px,2.4vw,30px);
+  font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.24em;
+  font-size:clamp(8.5px,.92vw,11.5px);line-height:1.7;max-width:60%;
+  text-shadow:0 2px 14px rgba(0,0,0,.35);
+}
+.meta .date{
+  right:clamp(18px,2.6vw,34px);bottom:clamp(16px,2.4vw,30px);
+  font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.24em;
+  font-size:clamp(8.5px,.92vw,11.5px);
+  text-shadow:0 2px 14px rgba(0,0,0,.35);
+}
+/* meta stagger */
+.js .meta>*{opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .frame.in .meta .idx{transition-delay:.5s}
+.js .frame.in .meta .loc{transition-delay:.66s}
+.js .frame.in .meta .date{transition-delay:.8s}
+.js .frame.in .meta>*{opacity:1;transform:none}
+
+/* ============ ABOUT ============ */
+.about{padding:clamp(50px,10vh,140px) var(--mar);max-width:1280px;margin:0 auto;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,80px);align-items:center}
+.about .ph{overflow:hidden;border-radius:3px;aspect-ratio:4/5;box-shadow:var(--shadow);background:#E4D8C4}
+.js .about .ph{clip-path:inset(0 0 100% 0)}
+.js .about .ph.in{clip-path:inset(0 0 0 0);transition:clip-path 1.25s var(--ease)}
+.about .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(.06)}
+.about .kicker{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.3em;font-size:11px;color:var(--taupe);margin:0 0 1.4em}
+.about h2{font-family:'Editorial',serif;font-weight:400;font-size:clamp(2rem,4.4vw,3.7rem);line-height:1.04;margin:0 0 .6em;color:var(--brown)}
+.about h2 em{font-style:normal}
+.about p{font-size:clamp(14px,1.15vw,17px);line-height:1.85;color:#6c6048;max-width:46ch;margin:0 0 1.2em}
+
+/* ============ CONTACT ============ */
+.contact{position:relative;padding:clamp(70px,14vh,190px) var(--mar) clamp(40px,7vh,80px);text-align:center;overflow:hidden}
+.contact .big{font-family:'Editorial',serif;font-weight:400;font-size:clamp(2.6rem,9vw,7.4rem);line-height:.96;color:var(--brown);margin:0}
+.contact .big em{font-style:normal}
+.contact .mailbtn{
+  display:inline-block;margin-top:clamp(26px,4.5vh,46px);
+  font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.22em;font-size:clamp(11px,1.05vw,14px);
+  color:var(--brown);border:1px solid var(--line);border-radius:999px;
+  padding:.95em 1.8em;transition:background .45s var(--ease),color .45s var(--ease),border-color .45s var(--ease);
+}
+.contact .mailbtn:hover{background:var(--brown);color:var(--cream);border-color:var(--brown)}
+.foot{margin-top:clamp(46px,9vh,100px);display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;align-items:center;
+  border-top:1px solid var(--line);padding-top:26px;
+  font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.24em;font-size:10.5px;color:var(--taupe)}
+.foot a:hover{color:var(--brown)}
+.foot .links{display:flex;gap:22px}
+
+/* intro state */
+.js.intro body,body.is-intro{}
+body.is-intro .reveal{opacity:0!important}
+body.is-intro .tagline,body.is-intro .menu,body.is-intro .cue{opacity:0}
+.is-intro .floatnav{opacity:0!important}
+
+@media (max-width:760px){
+  .about{grid-template-columns:1fr;gap:30px}
+  .names{font-size:clamp(2.9rem,15vw,5rem)}
+  .menu{gap:2px;padding:7px 12px}
+  .floatnav .monogram{display:none}
+  .frame{aspect-ratio:4/3.4}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .reveal,.js .frame,.js .frame img,.js .about .ph,.js .meta>*{transition:none!important;animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}
+  .cue .ln,.reel-track{animation:none}
+}
+</style>
+</head>
+<body class="is-intro">
+
+  <!-- Floating nav -->
+  <nav class="floatnav menu" id="floatNav" aria-label="Primary">
+    <span class="hl"></span>
+    <a class="nav" href="#about" data-target="about">About</a>
+    <a class="nav" href="#films" data-target="films">Films</a>
+    <a class="nav" href="#contact" data-target="contact">Contact</a>
+    <span class="monogram" aria-hidden="true"></span>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="hero-top">
+      <div class="brand-wrap">
+        <a class="brand" id="brand" href="#top" aria-label="Wedding Films — Punta Cana">
+          <img src="assets/logo.svg" alt="Wedding Films — Punta Cana" />
+        </a>
+      </div>
+
+      <p class="tagline reveal" data-d="1">
+        Joyful <b>Memories</b><br>
+        <b>Unapologetically</b> Yours
+      </p>
+    </div>
+
+    <div class="reel reveal" data-d="2" aria-hidden="true">
+      <div class="reel-track">
+        <img src="assets/reel1.jpg" alt=""><img src="assets/reel2.jpg" alt=""><img src="assets/reel3.jpg" alt=""><img src="assets/reel4.jpg" alt=""><img src="assets/reel1.jpg" alt=""><img src="assets/reel2.jpg" alt=""><img src="assets/reel3.jpg" alt=""><img src="assets/reel4.jpg" alt="">
+      </div>
+    </div>
+
+    <nav class="menu reveal" id="heroMenu" data-d="3" aria-label="Sections">
+      <span class="hl"></span>
+      <a class="nav" href="#about" data-target="about">About</a>
+      <a class="nav" href="#films" data-target="films">Films</a>
+      <a class="nav" href="#contact" data-target="contact">Contact</a>
+      <span class="monogram" aria-hidden="true"></span>
+    </nav>
+  </header>
+
+  <!-- FILMS -->
+  <main class="films" id="films">
+
+    <section class="couple">
+      <h2 class="names reveal">Gaby <span class="amp">&amp;</span> Jane</h2>
+      <figure class="frame reveal">
+        <img src="assets/p1.jpg" alt="Gaby and Jane getting ready" loading="lazy" />
+        <div class="meta">
+          <span class="idx">01</span>
+          <span class="loc">Hotel Royal Sand<br>Punta Cana · Rep. Dominicana</span>
+          <span class="date">Jan 05, 2026</span>
+        </div>
+      </figure>
+    </section>
+
+    <section class="couple">
+      <h2 class="names reveal">Mark <span class="amp">&amp;</span> Louis</h2>
+      <figure class="frame reveal">
+        <img src="assets/p2.jpg" alt="Mark and Louis with the groomsmen" loading="lazy" />
+        <div class="meta">
+          <span class="idx">02</span>
+          <span class="loc">Hotel Riu<br>Punta Cana · Rep. Dominicana</span>
+          <span class="date">Jan 12, 2026</span>
+        </div>
+      </figure>
+    </section>
+
+    <section class="couple">
+      <h2 class="names reveal">Jane <span class="amp">&amp;</span> Carl</h2>
+      <figure class="frame reveal">
+        <img src="assets/p3.jpg" alt="Jane and Carl at sunset" loading="lazy" />
+        <div class="meta">
+          <span class="idx">03</span>
+          <span class="loc">Punta Cana · Rep. Dominicana</span>
+          <span class="date">May 25, 2026</span>
+        </div>
+      </figure>
+    </section>
+
+    <section class="couple">
+      <h2 class="names reveal">Kim <span class="amp">&amp;</span> Carson</h2>
+      <figure class="frame reveal">
+        <img src="assets/p4.jpg" alt="Kim and Carson toasting" loading="lazy" />
+        <div class="meta">
+          <span class="idx">04</span>
+          <span class="loc">Arena Gorda Beach<br>Punta Cana · Rep. Dominicana</span>
+          <span class="date">May 29, 2026</span>
+        </div>
+      </figure>
+    </section>
+
+  </main>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="ph reveal"><img src="assets/about.jpg" alt="Bride beneath her veil" loading="lazy" /></div>
+    <div>
+      <p class="kicker reveal">About the studio</p>
+      <h2 class="reveal" data-d="1">We film the days<br>that <em>refuse</em> to fade.</h2>
+      <p class="reveal" data-d="2">From the first nervous breath in the getting-ready suite to the last barefoot dance on the sand, we chase the unscripted — the glances, the tears, the laughter that no pose could ever rehearse.</p>
+      <p class="reveal" data-d="3">Cinematic, warm, and quietly observed. Shot on the shores of Punta Cana and wherever your story takes you.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <h2 class="big reveal">Let's make<br>something <em>timeless</em>.</h2>
+    <a class="mailbtn reveal" data-d="1" href="mailto:hello@weddingfilms.do">hello@weddingfilms.do</a>
+    <div class="foot reveal" data-d="2">
+      <span>Wedding Films · Punta Cana</span>
+      <span class="links">
+        <a href="#">Instagram</a>
+        <a href="#">Vimeo</a>
+        <a href="#">Pinterest</a>
+      </span>
+      <span>República Dominicana</span>
+    </div>
+  </section>
+
+  <script src="assets/lenis.min.js"></script>
+  <script>
+  (function(){
+    const root=document.documentElement;
+    root.classList.add('js');
+    // Always open at the top so the logo intro measures from a known origin.
+    if('scrollRestoration' in history){history.scrollRestoration='manual';}
+    window.scrollTo(0,0);
+    const body=document.body;
+    const prefersReduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+    /* ---------- Smooth scroll (Lenis) ---------- */
+    let lenis=null;
+    function startLenis(){
+      if(prefersReduced||typeof Lenis==='undefined')return;
+      lenis=new Lenis({lerp:0.085,wheelMultiplier:1,smoothWheel:true,touchMultiplier:1.6});
+      function raf(t){lenis.raf(t);requestAnimationFrame(raf);}
+      requestAnimationFrame(raf);
+    }
+    function scrollToId(id){
+      const el=document.getElementById(id);if(!el)return;
+      if(lenis)lenis.scrollTo(el,{offset:id==='films'?-10:-4,duration:1.5});
+      else el.scrollIntoView({behavior:'smooth'});
+    }
+
+    /* ---------- Menu wiring (hero + floating) ---------- */
+    function wireMenu(menu){
+      const hl=menu.querySelector('.hl');
+      const items=[].slice.call(menu.querySelectorAll('a.nav'));
+      items.forEach(function(a){
+        a.addEventListener('mouseenter',function(){
+          const r=a.getBoundingClientRect(),m=menu.getBoundingClientRect();
+          hl.style.width=r.width+'px';
+          hl.style.transform='translateX('+(r.left-m.left)+'px)';
+          menu.classList.add('lit');
+          items.forEach(function(x){x.classList.toggle('active',x===a)});
+        });
+        a.addEventListener('click',function(e){
+          const t=a.getAttribute('data-target');
+          if(t){e.preventDefault();scrollToId(t);}
+        });
+      });
+      menu.addEventListener('mouseleave',function(){
+        menu.classList.remove('lit');
+        items.forEach(function(x){x.classList.remove('active')});
+      });
+    }
+    document.querySelectorAll('.menu').forEach(wireMenu);
+
+    /* ---------- Scroll-driven loop: reveal + parallax + nav + cue ----------
+       Geometry-read each frame (immune to the clip-path/IntersectionObserver
+       quirk and stays in sync with Lenis' smoothed scroll). */
+    const floatNav=document.getElementById('floatNav');
+    const frames=[].slice.call(document.querySelectorAll('.frame'));
+    let vh=window.innerHeight;
+    function getY(){return lenis?lenis.scroll:window.pageYOffset;}
+
+    // reveal targets (names, photo frames, about, contact)
+    let revealEls=[].slice.call(document.querySelectorAll('.couple .reveal, .couple .frame, .about .reveal, .about .ph, .contact .reveal'));
+    function revealCheck(){
+      for(let i=revealEls.length-1;i>=0;i--){
+        const el=revealEls[i];const r=el.getBoundingClientRect();
+        if(r.top<vh*0.88 && r.bottom>vh*0.04){el.classList.add('in');revealEls.splice(i,1);}
+      }
+    }
+    function navTick(){
+      const y=getY();
+      if(floatNav)floatNav.classList.toggle('show',y>vh*0.78);
+    }
+    function parallax(){
+      const vc=vh/2;
+      for(let i=0;i<frames.length;i++){
+        const f=frames[i];
+        if(!f.classList.contains('in'))continue;
+        const r=f.getBoundingClientRect();
+        if(r.bottom<-80||r.top>vh+80)continue;
+        const off=((r.top+r.height/2)-vc)/vh; // -0.5..0.5
+        const img=f.firstElementChild;
+        if(img&&img.tagName==='IMG')img.style.transform='translate3d(0,'+(off*-26).toFixed(2)+'px,0)';
+      }
+    }
+    function frame(){navTick();revealCheck();parallax();requestAnimationFrame(frame);}
+    if(!prefersReduced)requestAnimationFrame(frame);
+    // safety net for reduced-motion / no-rAF: CSS already shows content, but keep nav live
+    window.addEventListener('scroll',function(){navTick();revealCheck();},{passive:true});
+    window.addEventListener('resize',function(){vh=window.innerHeight;});
+
+    /* ---------- Logo intro (FLIP: big-center -> dock top) ---------- */
+    const brand=document.getElementById('brand');
+    function revealHero(){
+      document.querySelectorAll('.hero .reveal').forEach(function(el){el.classList.add('in');});
+    }
+    function endIntro(){
+      // Force the logo to its docked position so an interrupted/throttled
+      // transition can never leave it stranded mid-flight.
+      brand.style.transition='none';
+      brand.style.transform='none';
+      body.classList.remove('is-intro');
+      revealHero();
+      if(lenis)lenis.start();
+      navTick();revealCheck();
+    }
+    function runIntro(){
+      if(prefersReduced){endIntro();return;}
+      if(lenis)lenis.stop();
+      window.scrollTo(0,0);
+      const r=brand.getBoundingClientRect();
+      const targetW=Math.min(window.innerWidth*0.92,1280);
+      const scale=targetW/r.width;
+      const bx=r.left+r.width/2, by=r.top+r.height/2;
+      const cx=window.innerWidth/2, cy=window.innerHeight*0.46;
+      const dx=cx-bx, dy=cy-by;
+      brand.style.transition='none';
+      brand.style.transform='translate('+dx+'px,'+dy+'px) scale('+scale+')';
+      brand.getBoundingClientRect(); // reflow
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          brand.style.transition='transform 1.55s cubic-bezier(.62,0,.1,1)';
+          brand.style.transform='';
+        });
+      });
+      let done=false;
+      brand.addEventListener('transitionend',function h(e){
+        if(e.propertyName!=='transform'||done)return;done=true;
+        brand.removeEventListener('transitionend',h);
+        brand.style.transition='';
+        endIntro();
+      });
+      setTimeout(function(){if(!done){done=true;endIntro();}},2200); // failsafe
+    }
+
+    /* ---------- Boot ---------- */
+    function boot(){
+      startLenis();
+      // wait for the logo image + a beat so the big reveal feels intentional
+      const img=brand.querySelector('img');
+      let started=false;
+      function go(){if(started)return;started=true;setTimeout(runIntro,260);}
+      if(img.complete)go();else{img.addEventListener('load',go);img.addEventListener('error',go);}
+      setTimeout(go,1200); // failsafe if load never fires
+    }
+    if(document.readyState!=='loading')boot();else document.addEventListener('DOMContentLoaded',boot);
+
+    // hard failsafe: never leave content hidden
+    setTimeout(function(){if(body.classList.contains('is-intro'))endIntro();},3500);
+  })();
+  </script>
+</body>
+</html>
